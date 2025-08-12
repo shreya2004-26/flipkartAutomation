@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-08-11T12:25:57 IST" name="Default suite" finished-at="2025-08-11T12:26:10 IST" duration-ms="12948">
+    <groups>
+    </groups>
+    <test started-at="2025-08-11T12:25:57 IST" name="Default test" finished-at="2025-08-11T12:26:10 IST" duration-ms="12948">
+      <class name="Testcases.FlipkartTest">
+        <test-method signature="runOnSauceLabs()[pri:0, instance:Testcases.FlipkartTest@7ec3394b]" started-at="2025-08-11T12:25:57 IST" name="runOnSauceLabs" finished-at="2025-08-11T12:26:10 IST" duration-ms="12879" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runOnSauceLabs -->
+      </class> <!-- Testcases.FlipkartTest -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>
