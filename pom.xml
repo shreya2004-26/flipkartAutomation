@@ -73,12 +73,6 @@
             <version>5.1.1</version>
           </dependency>
 
-        <!-- Optional: Cucumber Messages (for reports) -->
-        <dependency>
-            <groupId>io.cucumber</groupId>
-            <artifactId>messages</artifactId>
-            <version>7.14.0</version>
-        </dependency>
     </dependencies>
 
     <build>

@@ -9,13 +9,14 @@ import org.apache.logging.log4j.Logger;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class libarrayclass {
 
-	protected static WebDriver driver;
+    public static WebDriver driver;
     protected static Properties config = new Properties();
     private static final Logger logger = LogManager.getLogger(libarrayclass.class);
 
@@ -39,36 +40,42 @@ public class libarrayclass {
 
         if (browser.equalsIgnoreCase("chrome")) {
             WebDriverManager.chromedriver().setup();
-            driver = new ChromeDriver();
-            logger.info("Launching Chrome browser...");
-        }
-        
-        else if(browser.equalsIgnoreCase("firefox")){
-        	 WebDriverManager.firefoxdriver().setup();
-             driver = new FirefoxDriver();
-             logger.info("Launching Firefox browser...");
-        }
-        	
-        
-        // You can add other browsers like Firefox, Edge etc.
 
+            // Added Docker-friendly Chrome Options
+            ChromeOptions options = new ChromeOptions();
+            options.addArguments("--remote-allow-origins=*");
+            options.addArguments("--disable-dev-shm-usage");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--headless=new"); // Comment if you want to see browser UI locally
+            options.addArguments("--user-data-dir=/tmp/chrome-user-data-" + System.currentTimeMillis());
+
+            driver = new ChromeDriver(options);
+            logger.info("Launching Chrome browser...");
+
+        } else if (browser.equalsIgnoreCase("firefox")) {
+            WebDriverManager.firefoxdriver().setup();
+            driver = new FirefoxDriver();
+            logger.info("Launching Firefox browser...");
+        }
+
+        // Maximize & set implicit wait
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(implicitWait));
-        logger.info("Maximixing the browser");
+        logger.info("Maximizing the browser");
     }
 
     // Open application using config URL
     public static void openApplication() {
         String url = config.getProperty("url");
         driver.get(url);
-        logger.info("Naivagated to url");
+        logger.info("Navigated to URL: " + url);
     }
 
     // Close the browser
     public static void closeBrowser() {
         if (driver != null) {
             driver.quit();
-            logger.info("Closed Browser");  
+            logger.info("Closed Browser");
         }
     }
 }
